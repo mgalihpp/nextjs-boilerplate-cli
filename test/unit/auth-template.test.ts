@@ -25,11 +25,17 @@ describe("auth template", () => {
     expect(auth).toContain("emailAndPassword");
   });
   it("route handler uses toNextJsHandler", () => {
-    const route = readFileSync(join(base, "app/api/auth/[...all]/route.ts"), "utf8");
+    const route = readFileSync(
+      join(base, "app/api/auth/[...all]/route.ts"),
+      "utf8",
+    );
     expect(route).toContain("toNextJsHandler");
   });
   it("auth router has me/updateProfile/changePassword", () => {
-    const router = readFileSync(join(base, "features/auth/server/auth-router.ts"), "utf8");
+    const router = readFileSync(
+      join(base, "features/auth/server/auth-router.ts"),
+      "utf8",
+    );
     expect(router).toContain("me");
     expect(router).toContain("updateProfile");
     expect(router).toContain("changePassword");
@@ -58,6 +64,17 @@ describe("auth template", () => {
       "utf8",
     );
     expect(form).toContain("react-hook-form");
+    expect(form).toContain("zodResolver");
+    expect(form).toContain("useTransition");
+    expect(form).toContain("Loader2");
+    expect(form).toContain("FormField");
+    expect(form).not.toContain("useState");
+  });
+  it("sign-up form uses react-hook-form and zod resolver", () => {
+    const form = readFileSync(
+      join(base, "app/(auth)/signup/_components/sign-up-form.tsx"),
+      "utf8",
+    );
     expect(form).toContain("zodResolver");
     expect(form).toContain("useTransition");
     expect(form).toContain("Loader2");

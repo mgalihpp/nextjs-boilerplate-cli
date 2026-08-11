@@ -8,7 +8,9 @@ describe("renderTemplate", () => {
     ).toBe("name=my-app");
   });
   it("tolerates whitespace inside token braces", () => {
-    expect(renderTemplate("{{ projectName }}", { projectName: "my-app" })).toBe("my-app");
+    expect(renderTemplate("{{ projectName }}", { projectName: "my-app" })).toBe(
+      "my-app",
+    );
   });
   it("leaves unknown tokens untouched", () => {
     expect(renderTemplate("{{nope}}", { projectName: "x" })).toBe("{{nope}}");

@@ -30,7 +30,10 @@ describe("tRPC template", () => {
     }
   });
   it("route handler uses fetchRequestHandler at /api/trpc", () => {
-    const route = readFileSync(join(base, "app/api/trpc/[trpc]/route.ts"), "utf8");
+    const route = readFileSync(
+      join(base, "app/api/trpc/[trpc]/route.ts"),
+      "utf8",
+    );
     expect(route).toContain("fetchRequestHandler");
     expect(route).toContain('endpoint: "/api/trpc"');
   });

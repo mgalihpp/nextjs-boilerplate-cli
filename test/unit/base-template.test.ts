@@ -20,7 +20,9 @@ describe("base template config", () => {
     }
   });
   it("maps @/* to root in tsconfig", () => {
-    const tsconfig = JSON.parse(readFileSync(join(base, "tsconfig.json"), "utf8"));
+    const tsconfig = JSON.parse(
+      readFileSync(join(base, "tsconfig.json"), "utf8"),
+    );
     expect(tsconfig.compilerOptions.paths["@/*"]).toEqual(["./*"]);
   });
   it("package.json uses the project name token and empty dep maps", () => {

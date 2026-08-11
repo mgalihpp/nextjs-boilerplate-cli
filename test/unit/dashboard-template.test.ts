@@ -17,12 +17,18 @@ describe("dashboard template", () => {
     for (const f of required) expect(existsSync(join(base, f)), f).toBe(true);
   });
   it("dashboard layout redirects to /signin when no session", () => {
-    const layout = readFileSync(join(base, "app/(dashboard)/layout.tsx"), "utf8");
+    const layout = readFileSync(
+      join(base, "app/(dashboard)/layout.tsx"),
+      "utf8",
+    );
     expect(layout).toContain("redirect");
     expect(layout).toContain('"/signin"');
   });
   it("dashboard page fetches through tRPC server caller", () => {
-    const page = readFileSync(join(base, "app/(dashboard)/dashboard/page.tsx"), "utf8");
+    const page = readFileSync(
+      join(base, "app/(dashboard)/dashboard/page.tsx"),
+      "utf8",
+    );
     expect(page).toContain("serverClient.auth.me");
   });
   it("settings form uses tRPC mutations", () => {
