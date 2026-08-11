@@ -31,4 +31,15 @@ describe("marketing + auth pages", () => {
     const page = readFileSync(join(base, "app/(marketing)/page.tsx"), "utf8");
     expect(page).toMatch(/\{\{\s*projectName\s*\}\}/);
   });
+  it("app has a favicon.ico", () => {
+    const favicon = readFileSync(join(base, "app/favicon.ico"));
+    expect(favicon.subarray(0, 4)).toEqual(
+      Buffer.from([0x00, 0x00, 0x01, 0x00]),
+    );
+  });
+  it("brand logo uses the Next.js logo instead of Sparkles", () => {
+    const logo = readFileSync(join(base, "components/brand-logo.tsx"), "utf8");
+    expect(logo).not.toContain("Sparkles");
+    expect(logo).toContain("viewBox=\"0 0 394 80\"");
+  });
 });
