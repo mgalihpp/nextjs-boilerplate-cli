@@ -19,6 +19,7 @@ describe("shadcn components", () => {
       "sheet.tsx",
       "tooltip.tsx",
       "sidebar.tsx",
+      "form.tsx",
     ]) {
       expect(existsSync(join(ui, name)), name).toBe(true);
     }
