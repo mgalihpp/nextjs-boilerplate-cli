@@ -1,10 +1,13 @@
-import { z } from "zod";
+import {
+  changePasswordSchema,
+  updateProfileSchema,
+} from "../lib/schemas";
+import { auth } from "../lib/auth";
 import {
   createTRPCRouter,
   protectedProcedure,
   publicProcedure,
 } from "@/server/trpc/trpc";
-import { auth } from "../lib/auth";
 
 export const authRouter = createTRPCRouter({
   me: publicProcedure.query(async ({ ctx }) => {
@@ -13,7 +16,7 @@ export const authRouter = createTRPCRouter({
   }),
 
   updateProfile: protectedProcedure
-    .input(z.object({ name: z.string().min(1).max(100) }))
+    .input(updateProfileSchema)
     .mutation(async ({ ctx, input }) => {
       return ctx.db.user.update({
         where: { id: ctx.user.id },
@@ -22,12 +25,7 @@ export const authRouter = createTRPCRouter({
     }),
 
   changePassword: protectedProcedure
-    .input(
-      z.object({
-        currentPassword: z.string().min(8),
-        newPassword: z.string().min(8),
-      }),
-    )
+    .input(changePasswordSchema)
     .mutation(async ({ ctx, input }) => {
       return auth.api.changePassword({
         body: {

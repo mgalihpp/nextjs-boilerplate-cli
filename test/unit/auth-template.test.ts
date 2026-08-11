@@ -34,4 +34,22 @@ describe("auth template", () => {
     expect(router).toContain("updateProfile");
     expect(router).toContain("changePassword");
   });
+  it("auth lib has shared zod schemas", () => {
+    const schemas = readFileSync(
+      join(base, "features/auth/lib/schemas.ts"),
+      "utf8",
+    );
+    expect(schemas).toContain("signInSchema");
+    expect(schemas).toContain("signUpSchema");
+    expect(schemas).toContain("updateProfileSchema");
+    expect(schemas).toContain("changePasswordSchema");
+  });
+  it("auth router imports schemas instead of inline zod", () => {
+    const router = readFileSync(
+      join(base, "features/auth/server/auth-router.ts"),
+      "utf8",
+    );
+    expect(router).toContain('../lib/schemas"');
+    expect(router).not.toContain("z.object");
+  });
 });
