@@ -71,7 +71,10 @@ export function SettingsForm() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Form {...profileForm}>
-            <form onSubmit={profileForm.handleSubmit(onUpdateProfile)}>
+            <form
+              onSubmit={profileForm.handleSubmit(onUpdateProfile)}
+              className="space-y-4"
+            >
               <FormField
                 control={profileForm.control}
                 name="name"
@@ -111,7 +114,10 @@ export function SettingsForm() {
         </CardHeader>
         <CardContent className="space-y-4">
           <Form {...passwordForm}>
-            <form onSubmit={passwordForm.handleSubmit(onChangePassword)}>
+            <form
+              onSubmit={passwordForm.handleSubmit(onChangePassword)}
+              className="space-y-4"
+            >
               <FormField
                 control={passwordForm.control}
                 name="currentPassword"
