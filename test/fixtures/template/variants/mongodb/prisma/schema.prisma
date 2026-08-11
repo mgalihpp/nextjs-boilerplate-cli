@@ -1,0 +1,7 @@
+datasource db {
+  provider = "mongodb"
+}
+
+model User {
+  id String @id @map("_id")
+}

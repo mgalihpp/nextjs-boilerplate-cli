@@ -1,6 +1,11 @@
 import { z } from "zod";
 
-export const DB_PROVIDERS = ["postgresql", "mysql", "sqlite", "mongodb"] as const;
+export const DB_PROVIDERS = [
+  "postgresql",
+  "mysql",
+  "sqlite",
+  "mongodb",
+] as const;
 export type DbProvider = (typeof DB_PROVIDERS)[number];
 
 export const AUTH_PROVIDERS = ["email", "google", "github"] as const;
@@ -57,7 +62,8 @@ export function parseArgs(argv: string[]): ParsedArgs {
     else if (arg === "--no-install") out.noInstall = true;
     else if (arg.startsWith("--db=")) out.db = arg.slice("--db=".length);
     else if (arg === "--db") out.db = argv[++i];
-    else if (arg.startsWith("--providers=")) out.providers = arg.slice("--providers=".length);
+    else if (arg.startsWith("--providers="))
+      out.providers = arg.slice("--providers=".length);
     else if (arg === "--providers") out.providers = argv[++i];
     else if (arg.startsWith("--pm=")) out.pm = arg.slice("--pm=".length);
     else if (arg === "--pm") out.pm = argv[++i];
@@ -65,7 +71,9 @@ export function parseArgs(argv: string[]): ParsedArgs {
     else positional.push(arg);
   }
   if (positional.length > 1) {
-    throw new Error(`Expected at most one project name, got: ${positional.join(", ")}`);
+    throw new Error(
+      `Expected at most one project name, got: ${positional.join(", ")}`,
+    );
   }
   if (positional.length === 1) out.projectName = positional[0];
   return out;
@@ -80,7 +88,9 @@ export function resolveOptions(args: ParsedArgs): Resolved {
   const missing: MissingField[] = [];
   const projectName = args.projectName ?? "";
   const db = args.db as DbProvider | undefined;
-  const providersRaw = args.providers ? args.providers.split(",").map((p) => p.trim()) : undefined;
+  const providersRaw = args.providers
+    ? args.providers.split(",").map((p) => p.trim())
+    : undefined;
   const pm = args.pm as PackageManager | undefined;
 
   if (!args.yes) {
@@ -89,17 +99,21 @@ export function resolveOptions(args: ParsedArgs): Resolved {
     if (!providersRaw) missing.push("providers");
     if (!pm) missing.push("pm");
   } else if (!projectName) {
-    throw new Error("Project name is required: starter-gen <project-name> [options]");
+    throw new Error(
+      "Project name is required: starter-gen <project-name> [options]",
+    );
   }
 
-  const providers = providersRaw ? Array.from(new Set(["email", ...providersRaw])) : DEFAULT_PROVIDERS;
+  const providers = providersRaw
+    ? Array.from(new Set(["email", ...providersRaw]))
+    : DEFAULT_PROVIDERS;
 
   const options = generateOptionsSchema.parse({
     projectName,
     db,
     providers,
     pm,
-    install: args.noInstall ? false : true,
+    install: !args.noInstall,
     force: args.force ?? false,
   });
 

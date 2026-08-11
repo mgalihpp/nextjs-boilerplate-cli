@@ -1,7 +1,13 @@
 const TOKEN_PATTERN = /\{\{(\w+)\}\}/g;
 
-export function renderTemplate(content: string, tokens: Record<string, string>): string {
-  return content.replace(TOKEN_PATTERN, (match, key: string) => tokens[key] ?? match);
+export function renderTemplate(
+  content: string,
+  tokens: Record<string, string>,
+): string {
+  return content.replace(
+    TOKEN_PATTERN,
+    (match, key: string) => tokens[key] ?? match,
+  );
 }
 
 const TEXT_EXTENSIONS = new Set([
@@ -26,7 +32,11 @@ const TEXT_EXTENSIONS = new Set([
 ]);
 
 export function isTextFile(filename: string): boolean {
-  if (filename === ".gitignore" || filename === "pre-commit" || filename.endsWith("/pre-commit")) {
+  if (
+    filename === ".gitignore" ||
+    filename === "pre-commit" ||
+    filename.endsWith("/pre-commit")
+  ) {
     return true;
   }
   const ext = filename.split(".").pop() ?? "";

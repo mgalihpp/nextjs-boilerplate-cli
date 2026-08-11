@@ -1,5 +1,5 @@
-import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { AuthProvider, DbProvider } from "./options";
 
 export interface DbVariant {
@@ -22,7 +22,12 @@ export const dbVariants: Record<DbProvider, DbVariant> = {
       dotenv: "^17.0.0",
     },
     devDependencies: { prisma: "^7.6.0", "@prisma/client": "^7.6.0" },
-    files: ["prisma/schema.prisma", ".env.example", "lib/db.ts", "prisma.config.ts"],
+    files: [
+      "prisma/schema.prisma",
+      ".env.example",
+      "lib/db.ts",
+      "prisma.config.ts",
+    ],
   },
   mysql: {
     db: "mysql",
@@ -34,7 +39,12 @@ export const dbVariants: Record<DbProvider, DbVariant> = {
       dotenv: "^17.0.0",
     },
     devDependencies: { prisma: "^7.6.0", "@prisma/client": "^7.6.0" },
-    files: ["prisma/schema.prisma", ".env.example", "lib/db.ts", "prisma.config.ts"],
+    files: [
+      "prisma/schema.prisma",
+      ".env.example",
+      "lib/db.ts",
+      "prisma.config.ts",
+    ],
   },
   sqlite: {
     db: "sqlite",
@@ -46,7 +56,12 @@ export const dbVariants: Record<DbProvider, DbVariant> = {
       dotenv: "^17.0.0",
     },
     devDependencies: { prisma: "^7.6.0", "@prisma/client": "^7.6.0" },
-    files: ["prisma/schema.prisma", ".env.example", "lib/db.ts", "prisma.config.ts"],
+    files: [
+      "prisma/schema.prisma",
+      ".env.example",
+      "lib/db.ts",
+      "prisma.config.ts",
+    ],
   },
   mongodb: {
     db: "mongodb",

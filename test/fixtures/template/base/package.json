@@ -1,0 +1,12 @@
+{
+  "name": "{{projectName}}",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "postinstall": "prisma generate",
+    "prepare": "husky"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
