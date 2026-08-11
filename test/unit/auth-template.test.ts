@@ -52,4 +52,16 @@ describe("auth template", () => {
     expect(router).toContain('../lib/schemas"');
     expect(router).not.toContain("z.object");
   });
+  it("sign-in form uses react-hook-form and zod resolver", () => {
+    const form = readFileSync(
+      join(base, "app/(auth)/signin/_components/sign-in-form.tsx"),
+      "utf8",
+    );
+    expect(form).toContain("react-hook-form");
+    expect(form).toContain("zodResolver");
+    expect(form).toContain("useTransition");
+    expect(form).toContain("Loader2");
+    expect(form).toContain("FormField");
+    expect(form).not.toContain("useState");
+  });
 });
