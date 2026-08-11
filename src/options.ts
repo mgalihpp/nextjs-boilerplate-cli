@@ -93,29 +93,36 @@ export function resolveOptions(args: ParsedArgs): Resolved {
     : undefined;
   const pm = args.pm as PackageManager | undefined;
 
-  if (!args.yes) {
-    if (!projectName) missing.push("projectName");
-    if (!db) missing.push("db");
-    if (!providersRaw) missing.push("providers");
-    if (!pm) missing.push("pm");
-  } else if (!projectName) {
+  if (!projectName && args.yes) {
     throw new Error(
       "Project name is required: starter-gen <project-name> [options]",
     );
   }
 
-  const providers = providersRaw
-    ? Array.from(new Set(["email", ...providersRaw]))
+  if (!args.yes) {
+    if (!projectName) missing.push("projectName");
+    if (!db) missing.push("db");
+    if (!providersRaw) missing.push("providers");
+    if (!pm) missing.push("pm");
+  }
+
+  const providers: AuthProvider[] = providersRaw
+    ? (Array.from(new Set(["email", ...providersRaw])) as AuthProvider[])
     : DEFAULT_PROVIDERS;
 
-  const options = generateOptionsSchema.parse({
+  const options: GenerateOptions = {
     projectName,
-    db,
+    db: db ?? DEFAULT_DB,
     providers,
     pm,
     install: !args.noInstall,
     force: args.force ?? false,
-  });
+  };
+
+  if (db !== undefined) generateOptionsSchema.shape.db.parse(db);
+  if (providersRaw !== undefined)
+    generateOptionsSchema.shape.providers.parse(providers);
+  if (pm !== undefined) generateOptionsSchema.shape.pm.parse(pm);
 
   return { options, missing };
 }
