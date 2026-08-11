@@ -87,7 +87,8 @@ export const sharedDependencies: Record<string, string> = {
   "class-variance-authority": "^0.7.1",
   clsx: "^2.1.1",
   "tailwind-merge": "^3.0.0",
-  "lucide-react": "^0.5.0",
+  "lucide-react": "^1.31.0",
+  "radix-ui": "^1.6.7",
   "next-themes": "^0.4.0",
   "tw-animate-css": "^1.2.0",
 };
