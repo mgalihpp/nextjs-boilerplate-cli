@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useTransition } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -9,26 +12,55 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import {
+  changePasswordSchema,
+  updateProfileSchema,
+  type ChangePasswordInput,
+  type UpdateProfileInput,
+} from "@/features/auth/lib/schemas";
 import { api } from "@/lib/trpc/client";
 
 export function SettingsForm() {
   const utils = api.useUtils();
   const { data: me } = api.auth.me.useQuery();
 
-  const [name, setName] = useState("");
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-
-  useEffect(() => {
-    if (me?.user.name) setName(me.user.name);
-  }, [me?.user.name]);
-
   const updateProfile = api.auth.updateProfile.useMutation({
     onSuccess: () => utils.auth.me.invalidate(),
   });
   const changePassword = api.auth.changePassword.useMutation();
+
+  const [isPendingProfile, startProfile] = useTransition();
+  const [isPendingPassword, startPassword] = useTransition();
+
+  const profileForm = useForm<UpdateProfileInput>({
+    resolver: zodResolver(updateProfileSchema),
+    defaultValues: { name: "" },
+  });
+  const passwordForm = useForm<ChangePasswordInput>({
+    resolver: zodResolver(changePasswordSchema),
+    defaultValues: { currentPassword: "", newPassword: "" },
+  });
+
+  useEffect(() => {
+    if (me?.user.name) profileForm.setValue("name", me.user.name);
+  }, [me?.user.name, profileForm]);
+
+  function onUpdateProfile(data: UpdateProfileInput) {
+    startProfile(() => updateProfile.mutate(data));
+  }
+
+  function onChangePassword(data: ChangePasswordInput) {
+    startPassword(() => changePassword.mutate(data));
+  }
 
   return (
     <div className="space-y-6">
@@ -38,20 +70,37 @@ export function SettingsForm() {
           <CardDescription>Update your display name.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input
-              id="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-          <Button
-            disabled={updateProfile.isPending || !name}
-            onClick={() => updateProfile.mutate({ name })}
-          >
-            {updateProfile.isPending ? "Saving…" : "Save"}
-          </Button>
+          <Form {...profileForm}>
+            <form onSubmit={profileForm.handleSubmit(onUpdateProfile)}>
+              <FormField
+                control={profileForm.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Name</FormLabel>
+                    <FormControl>
+                      <Input {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button
+                type="submit"
+                disabled={isPendingProfile}
+                className="mt-4"
+              >
+                {isPendingProfile ? (
+                  <>
+                    <Loader2 className="animate-spin" />
+                    Saving…
+                  </>
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </form>
+          </Form>
         </CardContent>
       </Card>
 
@@ -61,32 +110,50 @@ export function SettingsForm() {
           <CardDescription>Change your account password.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="current-password">Current password</Label>
-            <Input
-              id="current-password"
-              type="password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="new-password">New password</Label>
-            <Input
-              id="new-password"
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-            />
-          </div>
-          <Button
-            disabled={changePassword.isPending}
-            onClick={() =>
-              changePassword.mutate({ currentPassword, newPassword })
-            }
-          >
-            {changePassword.isPending ? "Changing…" : "Change password"}
-          </Button>
+          <Form {...passwordForm}>
+            <form onSubmit={passwordForm.handleSubmit(onChangePassword)}>
+              <FormField
+                control={passwordForm.control}
+                name="currentPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Current password</FormLabel>
+                    <FormControl>
+                      <Input type="password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={passwordForm.control}
+                name="newPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>New password</FormLabel>
+                    <FormControl>
+                      <Input type="password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button
+                type="submit"
+                disabled={isPendingPassword}
+                className="mt-4"
+              >
+                {isPendingPassword ? (
+                  <>
+                    <Loader2 className="animate-spin" />
+                    Changing…
+                  </>
+                ) : (
+                  "Change password"
+                )}
+              </Button>
+            </form>
+          </Form>
         </CardContent>
       </Card>
     </div>

@@ -31,12 +31,17 @@ describe("dashboard template", () => {
     );
     expect(page).toContain("serverClient.auth.me");
   });
-  it("settings form uses tRPC mutations", () => {
+  it("settings form uses react-hook-form with shared schemas", () => {
     const form = readFileSync(
       join(base, "app/(dashboard)/settings/_components/settings-form.tsx"),
       "utf8",
     );
+    expect(form).toContain("updateProfileSchema");
+    expect(form).toContain("changePasswordSchema");
+    expect(form).toContain("useTransition");
+    expect(form).toContain("Loader2");
     expect(form).toContain("updateProfile");
     expect(form).toContain("changePassword");
+    expect(form).not.toContain("useState");
   });
 });
