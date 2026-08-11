@@ -84,6 +84,8 @@ export const sharedDependencies: Record<string, string> = {
   "@trpc/react-query": "^11.0.0",
   "@tanstack/react-query": "^5.0.0",
   zod: "^3.25.0",
+  "react-hook-form": "^7.85.0",
+  "@hookform/resolvers": "^5.7.1",
   "class-variance-authority": "^0.7.1",
   clsx: "^2.1.1",
   "tailwind-merge": "^3.0.0",

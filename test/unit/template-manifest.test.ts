@@ -39,4 +39,10 @@ describe("sharedDependencies", () => {
       "@trpc/server": expect.stringMatching(/^\^11/),
     });
   });
+  it("includes react-hook-form and @hookform/resolvers", () => {
+    expect(sharedDependencies).toMatchObject({
+      "react-hook-form": expect.stringMatching(/^\^7/),
+      "@hookform/resolvers": expect.stringMatching(/^\^5/),
+    });
+  });
 });
