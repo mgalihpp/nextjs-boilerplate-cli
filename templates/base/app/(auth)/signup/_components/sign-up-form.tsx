@@ -34,7 +34,7 @@ export function SignUpForm() {
     });
     setLoading(false);
     if (authError) {
-      setError(authError.message);
+      setError(authError.message ?? "Something went wrong");
       return;
     }
     router.push("/dashboard");

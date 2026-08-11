@@ -24,6 +24,7 @@
       "includes": ["components/ui/sidebar.tsx"],
       "linter": {
         "rules": {
+          "correctness": { "useExhaustiveDependencies": "off" },
           "suspicious": { "noDocumentCookie": "off" }
         }
       }
