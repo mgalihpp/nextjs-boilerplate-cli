@@ -29,6 +29,6 @@ describe("marketing + auth pages", () => {
   });
   it("landing page uses the project name token", () => {
     const page = readFileSync(join(base, "app/(marketing)/page.tsx"), "utf8");
-    expect(page).toContain("{{projectName}}");
+    expect(page).toMatch(/\{\{\s*projectName\s*\}\}/);
   });
 });

@@ -1,4 +1,4 @@
-const TOKEN_PATTERN = /\{\{(\w+)\}\}/g;
+const TOKEN_PATTERN = /\{\{\s*(\w+)\s*\}\}/g;
 
 export function renderTemplate(
   content: string,

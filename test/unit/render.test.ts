@@ -3,13 +3,18 @@ import { isTextFile, renderTemplate } from "../../src/render";
 
 describe("renderTemplate", () => {
   it("replaces known tokens", () => {
-    expect(renderTemplate("name={{projectName}}", { projectName: "my-app" })).toBe("name=my-app");
+    expect(
+      renderTemplate("name={{projectName}}", { projectName: "my-app" }),
+    ).toBe("name=my-app");
+  });
+  it("tolerates whitespace inside token braces", () => {
+    expect(renderTemplate("{{ projectName }}", { projectName: "my-app" })).toBe("my-app");
   });
   it("leaves unknown tokens untouched", () => {
     expect(renderTemplate("{{nope}}", { projectName: "x" })).toBe("{{nope}}");
   });
   it("does not replace shell-style braces", () => {
-    expect(renderTemplate("${VAR}", {})).toBe("${VAR}");
+    expect(renderTemplate(`\${VAR}`, {})).toBe(`\${VAR}`);
   });
 });
 
