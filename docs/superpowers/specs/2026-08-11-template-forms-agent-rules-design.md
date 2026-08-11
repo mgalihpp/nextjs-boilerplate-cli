@@ -26,8 +26,8 @@ ships with up-to-date Next.js rules and project information.
 
 Add to `sharedDependencies` in `src/template-manifest.ts`:
 
-- `react-hook-form: "^7.x"`
-- `@hookform/resolvers: "^5.x"`
+- `react-hook-form: "^7.85.0"`
+- `@hookform/resolvers: "^5.7.1"`
 
 `zod` is already present (`^3.25.0`).
 
