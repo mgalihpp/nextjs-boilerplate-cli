@@ -3,11 +3,16 @@ import { dbVariants, sharedDependencies } from "../../src/template-manifest";
 
 describe("dbVariants", () => {
   it("covers every database provider", () => {
-    expect(Object.keys(dbVariants).sort()).toEqual(["mongodb", "mysql", "postgresql", "sqlite"]);
+    expect(Object.keys(dbVariants).sort()).toEqual([
+      "mongodb",
+      "mysql",
+      "postgresql",
+      "sqlite",
+    ]);
   });
   it("uses prisma 6 for mongodb and prisma 7 for SQL", () => {
     expect(dbVariants.mongodb.prismaVersion).toMatch(/^\^6/);
-    for (const db of ["postgresql", "mysql", "sqlite"]) {
+    for (const db of ["postgresql", "mysql", "sqlite"] as const) {
       expect(dbVariants[db].prismaVersion).toMatch(/^\^7/);
     }
   });
@@ -16,7 +21,7 @@ describe("dbVariants", () => {
     expect(dbVariants.mongodb.files).not.toContain("prisma.config.ts");
   });
   it("every SQL variant overlays schema, env, db.ts, and config", () => {
-    for (const db of ["postgresql", "mysql", "sqlite"]) {
+    for (const db of ["postgresql", "mysql", "sqlite"] as const) {
       const files = dbVariants[db].files;
       expect(files).toContain("prisma/schema.prisma");
       expect(files).toContain(".env.example");

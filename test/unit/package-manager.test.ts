@@ -1,8 +1,11 @@
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { detectPackageManager, getInstallCommand } from "../../src/package-manager";
+import {
+  detectPackageManager,
+  getInstallCommand,
+} from "../../src/package-manager";
 
 function makeDir(files: string[]) {
   const dir = mkdtempSync(join(tmpdir(), "starter-gen-pm-"));

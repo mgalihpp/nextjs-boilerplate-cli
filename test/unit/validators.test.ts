@@ -1,8 +1,11 @@
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { assertTargetAvailable, validateProjectName } from "../../src/validators";
+import {
+  assertTargetAvailable,
+  validateProjectName,
+} from "../../src/validators";
 
 describe("validateProjectName", () => {
   it("accepts valid lowercase names", () => {
@@ -30,9 +33,13 @@ describe("assertTargetAvailable", () => {
     expect(() => assertTargetAvailable(target, false)).toThrow(/--force/);
   });
   it("does not throw when force is true", () => {
-    expect(() => assertTargetAvailable(join(dir, "existing"), true)).not.toThrow();
+    expect(() =>
+      assertTargetAvailable(join(dir, "existing"), true),
+    ).not.toThrow();
   });
   it("does not throw when target is empty or missing", () => {
-    expect(() => assertTargetAvailable(join(dir, "missing"), false)).not.toThrow();
+    expect(() =>
+      assertTargetAvailable(join(dir, "missing"), false),
+    ).not.toThrow();
   });
 });
